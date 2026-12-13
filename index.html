@@ -308,7 +308,13 @@ status("Connecting to Tiny-Tunes-TV AI video service...");
     );
 
     if (!response.ok) {
-      throw new Error("Generation request failed");
+      const errorData = await response.json().catch(() => ({}));
+
+throw new Error(
+  errorData.error ||
+  errorData.message ||
+  `Server error: ${response.status}`
+);
     }
 
     const result = await response.json();
