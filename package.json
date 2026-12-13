@@ -1,0 +1,16 @@
+
+{
+  "name": "tiny-tunes-tv",
+  "version": "1.0.0",
+  "description": "AI 3D Cartoon Video Generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
