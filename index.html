@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152d">
+<title>Tiny-Tunes-TV | AI Cartoon Studio</title>
+<style>
+:root {
+  --pink:#ff4f91;
+  --purple:#7357ed;
+  --bg:#f7f5ff;
+  --ink:#211d3b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+header {
+  background:#17152d;
+  color:white;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.logo {font-size:24px;font-weight:bold;}
+.logo span {color:#ff78aa;}
+.tag {
+  border:1px solid #777;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:12px;
+}
+main {max-width:1000px;margin:auto;padding:25px 15px;}
+.hero {text-align:center;padding:35px 10px;}
+.hero h1 {font-size:36px;}
+.hero p {color:#716d86;line-height:1.6;}
+.layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.panel {
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 5px 20px #2221;
+}
+.panel h2 {margin-top:0;}
+label {display:block;font-weight:bold;margin:15px 0 7px;}
+textarea,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:15px;
+  background:white;
+}
+textarea {height:140px;resize:vertical;}
+button {
+  border:0;
+  border-radius:12px;
+  padding:14px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.generate {
+  width:100%;
+  margin-top:15px;
+  color:white;
+  background:linear-gradient(100deg,var(--pink),var(--purple));
+}
+.generate:disabled {opacity:.6;}
+.preview {
+  background:#17152d;
+  color:white;
+  min-height:280px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  overflow:hidden;
+}
+.preview video {
+  width:100%;
+  max-height:400px;
+}
+.preview-icon {font-size:60px;}
+.status {
+  display:none;
+  padding:12px;
+  margin-top:12px;
+  border-radius:10px;
+  background:#f0edff;
+  color:#5140b5;
+  line-height:1.5;
+}
+.download {
+  display:none;
+  margin-top:12px;
+  background:#16845b;
+  color:white;
+  width:100%;
+}
+.info {
+  background:#fff5df;
+  padding:13px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6;
+  margin-top:15px;
+}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:22px;
+}
+.step {
+  background:white;
+  padding:17px;
+  border-radius:14px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#716d86;
+}
+@media(max-width:700px) {
+  .layout,.steps {grid-template-columns:1fr;}
+  .hero h1 {font-size:29px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌈 Tiny-Tunes<span>-TV</span></div>
+  <div class="tag">AI CARTOON VIDEO STUDIO</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>🎬 Create Your Own 3D Cartoons</h1>
+  <p>
+    Turn your imagination into animated cartoon videos.
+    Create original characters, nursery rhymes and
+    educational adventures.
+  </p>
+</section>
+
+<section class="layout">
+
+<div class="panel">
+  <h2>🎨 Cartoon Creator</h2>
+
+  <form id="creatorForm">
+
+    <label for="prompt">Describe your cartoon</label>
+
+    <textarea id="prompt" required maxlength="1200"
+    placeholder="Example: A cute baby elephant dancing with children in a colourful playground..."></textarea>
+
+    <label for="style">Animation style</label>
+
+    <select id="style">
+      <option value="original-3d-cartoon">Original 3D Cartoon</option>
+      <option value="3d-storybook">3D Storybook</option>
+      <option value="educational">Educational Cartoon</option>
+      <option value="fantasy">Fantasy Animation</option>
+    </select>
+
+    <label for="duration">Video duration</label>
+
+    <select id="duration">
+      <option value="5">5 seconds</option>
+      <option value="10">10 seconds</option>
+      <option value="15">15 seconds</option>
+      <option value="30">30 seconds</option>
+    </select>
+
+    <label for="ratio">Video format</label>
+
+    <select id="ratio">
+      <option value="16:9">Landscape - YouTube</option>
+      <option value="9:16">Portrait - Shorts</option>
+      <option value="1:1">Square</option>
+    </select>
+
+    <button class="generate" id="generateBtn">
+      ✨ Generate Cartoon Video
+    </button>
+
+    <div class="status" id="status" role="status"></div>
+
+  </form>
+</div>
+
+<div class="panel">
+
+  <h2>🎥 Video Preview</h2>
+
+  <div class="preview" id="preview">
+    <div>
+      <div class="preview-icon">🎞️</div>
+      <h3>Your cartoon will appear here</h3>
+      <p>Describe your idea and generate your animation.</p>
+    </div>
+  </div>
+
+  <button class="download" id="downloadBtn">
+    ⬇ Download Cartoon
+  </button>
+
+  <div class="info">
+    <b>AI connection required</b><br>
+    Connect a secure backend and AI video-generation provider
+    to enable real video creation. Never put private API keys
+    in this public website.
+  </div>
+
+</div>
+
+</section>
+
+<section class="steps">
+  <div class="step">
+    <h3>1. 💡 Imagine</h3>
+    <p>Describe your cartoon idea.</p>
+  </div>
+  <div class="step">
+    <h3>2. 🎨 Create</h3>
+    <p>Send your idea to the AI animation engine.</p>
+  </div>
+  <div class="step">
+    <h3>3. 🎬 Download</h3>
+    <p>Preview and save your finished video.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Tiny-Tunes-TV | AI Cartoon Studio
+</footer>
+
+<script>
+const API_BASE_URL = "";
+
+const form = document.getElementById("creatorForm");
+const statusBox = document.getElementById("status");
+const button = document.getElementById("generateBtn");
+const preview = document.getElementById("preview");
+const downloadBtn = document.getElementById("downloadBtn");
+
+function status(message) {
+  statusBox.textContent = message;
+  statusBox.style.display = "block";
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const prompt = document.getElementById("prompt").value.trim();
+
+  if (!prompt) return;
+
+  if (!API_BASE_URL) {
+    status("Your AI Cartoon Studio is ready! The next step is connecting a secure AI video-generation backend.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "⏳ Generating...";
+
+  try {
+    const response = await fetch(
+      API_BASE_URL + "/api/generations",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          prompt:prompt,
+          style:document.getElementById("style").value,
+          duration_seconds:Number(
+            document.getElementById("duration").value
+          ),
+          aspect_ratio:document.getElementById("ratio").value
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Generation request failed");
+    }
+
+    const result = await response.json();
+
+    if (result.video_url) {
+      showVideo(result.video_url);
+    } else if (result.id) {
+      status("Your cartoon is being generated. Waiting for the video...");
+      await checkVideo(result.id);
+    } else {
+      throw new Error("No video or generation ID received");
+    }
+
+  } catch(error) {
+    status("Error: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "✨ Generate Cartoon Video";
+  }
+});
+
+async function checkVideo(id) {
+  for (let i = 0; i < 60; i++) {
+    await new Promise(resolve => setTimeout(resolve, 5000));
+
+    const response = await fetch(
+      API_BASE_URL + "/api/generations/" + encodeURIComponent(id)
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not check video status");
+    }
+
+    const result = await response.json();
+
+    if (result.status === "failed") {
+      throw new Error("Video generation failed");
+    }
+
+    if (result.video_url) {
+      showVideo(result.video_url);
+      return;
+    }
+
+    status("Creating your cartoon... " + (i + 1) + "/60");
+  }
+
+  throw new Error("Generation is taking longer than expected");
+}
+
+function showVideo(url) {
+  const safeUrl = new URL(url, window.location.href);
+
+  if (!["https:", "http:"].includes(safeUrl.protocol)) {
+    throw new Error("Invalid video URL");
+  }
+
+  preview.innerHTML = "";
+
+  const video = document.createElement("video");
+  video.src = safeUrl.href;
+  video.controls = true;
+  video.playsInline = true;
+
+  preview.appendChild(video);
+
+  downloadBtn.style.display = "block";
+  downloadBtn.onclick = function() {
+    window.open(safeUrl.href, "_blank");
+  };
+
+  status("🎉 Your cartoon is ready!");
+}
+</script>
+
+</body>
+</html>
