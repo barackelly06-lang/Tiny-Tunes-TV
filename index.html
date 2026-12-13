@@ -275,12 +275,17 @@ form.addEventListener("submit", async function(event) {
 
   const prompt = document.getElementById("prompt").value.trim();
 
-  if (!prompt) return;
+if (!prompt) {
+  status("Please enter a cartoon story first.");
+  return;
+}
 
-  if (!API_BASE_URL) {
-    status("Your AI Cartoon Studio is ready! The next step is connecting a secure AI video-generation backend.");
-    return;
-  }
+if (!API_BASE_URL) {
+  status("Backend URL is missing. Please configure API_BASE_URL.");
+  return;
+}
+
+status("Connecting to Tiny-Tunes-TV AI video service...");
 
   button.disabled = true;
   button.textContent = "⏳ Generating...";
